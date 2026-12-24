@@ -2233,6 +2233,31 @@
       font-weight: 700;
       margin-top: 2px;
     }
+    .redline-skeleton-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 2px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .redline-skeleton-box {
+      background: #FFFEFA;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans CJK SC", monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .redline-sk-line.sk-left { text-align: left; text-indent: 0; }
+    .redline-sk-line.sk-indent { text-align: left; text-indent: 2em; }
+    .redline-sk-line.sk-center { text-align: center; text-indent: 0; font-weight: 700; }
+    .redline-sk-line.sk-right { text-align: right; text-indent: 0; }
 
     /* ==================== v4 新增：Tab 2 实用文背词软件（Anki 闪卡 / 4选1 / 词表） ==================== */
     .vocab-stats-row {
@@ -4010,7 +4035,7 @@
             dims: ['structure', 'tone'], sourceIds: ['资2-何英秀'],
             why: {
               structure: '书信不加标题，顶格写明收信人上款「各位同学：」。',
-              tone: '致全校同学的公开信，用「各位同学：」亲切自然，绝不可套用公函式「敬启者：」。'
+              tone: '致全校同学的公开信，用「各位同学：」前称式亲切自然；用「敬启者」须配「此致＋上款」后称式，写给熟悉的校长／同学不如前称式亲切。'
             },
             warning: '平庸写法：写上标题《支持美化校园》或上款用「敬启者：」——既错格式又显疏离。'
           },
@@ -5273,7 +5298,7 @@
               structure: '实用书信不写标题，顶格写明收信人「陈校长：」。',
               tone: '确立全文「下对上」的恭敬语境基调。'
             },
-            warning: '平庸写法：加上文章标题《延长自修室建议书》或写「敬启者：」——既违反书信无标题规范，在已知收信人姓名时用「敬启者」亦显生疏失礼。'
+            warning: '平庸写法：加上文章标题《延长自修室建议书》或直接写「敬启者：」——既违反书信无标题规范，用「敬启者」须配「此致＋上款」后称式，写给熟悉的校长／同学不如前称式亲切。'
           },
           {
             id: 'l-a2', paraIndex: 1, quote: '您好！校长一向关顾学子备试需要，特此致函谨陈愚见。',
@@ -5574,7 +5599,7 @@
               structure: '标题之下顶格写明受文者「黄校长：」，格式清晰。',
               tone: '庄重得体，奠定学生代表向校方呈交建议的恭敬基调。'
             },
-            warning: '平庸写法：写「亲爱的黄校长：」或「敬启者：」——前者过于私人亲昵，后者在已知收信人姓名时显得生疏失礼。'
+            warning: '平庸写法：写「亲爱的黄校长：」或「敬启者：」——前者过于私人亲昵；用「敬启者」须配「此致＋上款」后称式，写给熟悉的校长／同学不如前称式亲切。'
           },
           {
             id: 'p-a3', paraIndex: 2, quote: '本校向来重视环保，深得师生支持。',
@@ -5910,7 +5935,7 @@
         dim: 'tone',
         title: '语气与格式分（身份、受众与分寸）',
         items: [
-          { id: 'ck-t1', text: '称呼／上款完全合体裁（演讲辞从尊到卑；致同学不用「敬启者」；评论无上款）。' },
+          { id: 'ck-t1', text: '称呼／上款合体裁（演讲辞从尊到卑；书信前后称式不混用；评论无上款、有署名）。' },
           { id: 'ck-t2', text: '谦辞与祝颂语匹配辈分（对上辈可用「愚见／教安」；对平辈用「愚见」过分谦卑、不自然，宜用「浅见／我认为」及「学业进步」）。' },
           { id: 'ck-t3', text: '全程无命令式、说教式或情绪化谩骂，反对意见有礼有节。' },
           { id: 'ck-t4', text: '已清除内地口语词（搞卫生、素质→质素、刷卡→拍卡、点赞、信息）与高频错字（贸然、找续）。' }
@@ -5966,7 +5991,7 @@
                             "key": "B",
                             "text": "敬启者：鉴于最近很多同学都投诉图书馆太早关门，本人特此写信向贵校反映意见。",
                             "verdict": "扣分",
-                            "explain": "已知收信人为陈校长却误用「敬启者：」与「贵校」，显生疏失礼，且首段未点明具体建议方向。"
+                            "explain": "开头「敬启者」须配结尾「此致＋陈校长」，写给本校校长用「陈校长：」更亲切得体；「贵校」对本校校长也不恰当；且首段未点明具体建议方向。"
                       },
                       {
                             "key": "C",
@@ -6350,7 +6375,7 @@
                       "D. 无文章标题＋顶格「陈校长：」＋「我的分享到此为止，谢谢各位！」"
                 ],
                 "answer": 1,
-                "explain": "书信不写文章标题；已知姓氏不写「敬启者」；对校长（教育界长辈）祝「教安」绝不祝「学业进步」；右对齐署名启告语后，日期另行左对齐（零缩进）。"
+                "explain": "书信不写文章标题；「敬启者」开头却又写祝颂语＝前后称式混用；对校长祝「教安」不祝「学业进步」；署名启告语右对齐后，日期另行顶格靠左。"
           },
           {
                 "id": "quiz-5",
@@ -8314,47 +8339,90 @@
     // tab === 'redline'
     const redlines = [
       {
-        title: '📰 评论 / 投稿（如校园报、报章专栏）',
-        heading: '必须自拟居中标题（鲜明点出议题与立场，如《全面电子支付：便利背后岂容忽视包容？》）。',
-        salutation: '无需称谓！直接空两格起首段破题。',
-        closing: '无需祝颂语、无需「谨启／敬上」、无需署名与日期（报章栏目自带作者栏）。',
-        ban: '绝对禁区：加写「敬启者」「祝身体健康」「某某谨启」或情绪化漫骂，一写即判定体裁串台扣分！'
+        title: '📰 评论 / 投稿（校园报、报章专栏）',
+        heading: '必须自拟标题，居中（点出议题＋立场，如「电子支付方便快捷　实际推行尚欠周全」）。',
+        salutation: '不写上款／称谓，标题下直接空两格开首段。',
+        closing: '标题下一行右对齐署名「身份＋姓名」（如「中五甲班学生余君宜」）。不写祝颂语、不写「谨启／敬上」。',
+        date: '题目没要求就不写日期（2026 真题刻意不给日期）。',
+        ban: '绝对禁区：漏写署名或身份；加「敬启者」「各位同学：」「祝 身体健康」「谢谢各位」等书信／演讲辞套话＝体裁串台。',
+        skeleton: [
+          { a: 'center', t: '电子支付方便快捷　实际推行尚欠周全' },
+          { a: 'right', t: '中五甲班学生余君宜' },
+          { a: 'indent', t: '本校小卖部计划……（正文）' }
+        ]
       },
       {
-        title: '🎤 演讲辞（如早会、周会、论坛发言）',
-        heading: '无需正式标题（除非题干特别要求）。',
-        salutation: '顶格尊卑有序呼告：「各位老师、各位同学：」（或「校长、各位老师、各位同学：」），随后接问候如「大家早安！」。',
-        closing: '以口语化致谢收尾：「我的分享到此为止，谢谢各位！」或「谢谢大家！」。',
-        ban: '绝对禁区：绝不可加书信落款（「谨启／此致」）与日期！亦不可通篇书面官腔无互动感。'
+        title: '🎤 演讲辞（早会、周会、论坛发言）',
+        heading: '一般不写标题（题目要求才写）。',
+        salutation: '顶格写称谓，从尊到卑：「校长、各位老师、各位同学：」；另起一行空两格问候「大家早安！」，再自我介绍（身份＋姓名）并点题。',
+        closing: '结尾总结＋呼吁，以「谢谢各位！」收尾。',
+        date: '不写署名、不写日期、不写祝颂语。',
+        ban: '绝对禁区：写「此致／谨启」、署名或日期；漏自我介绍；通篇公文腔毫无对听众说话的感觉。',
+        skeleton: [
+          { a: 'left', t: '校长、各位老师、各位同学：' },
+          { a: 'indent', t: '大家早安！我是中五甲班学生会主席……' },
+          { a: 'indent', t: '……（正文）' },
+          { a: 'indent', t: '……谢谢各位！' }
+        ]
       },
       {
-        title: '✉️ 书信（致校长、校方、同学或机构）',
-        heading: '一般无需标题（除非题干要求写电邮主旨）。',
-        salutation: '顶格写明收信人姓氏/职衔加冒号（如「陈校长：」「各位中五同学：」），已知对方身份切勿用「敬启者」。',
-        closing: '祝颂语分两行（如「敬祝」＋顶格「教安」），右下署名加启告敬语（对上「谨启／谨上」，平辈「启／上」），末行左或右写完整日期。',
-        ban: '绝对禁区：混入演讲辞「谢谢各位／各位早安」；漏写下款敬语或完整年月日；对长辈用命令口吻。'
+        title: '✉️ 书信（致校长、老师、同学或机构）',
+        heading: '不写标题（题目要求电邮主旨才写）。',
+        salutation: '最稳用「前称式」：顶格写上款加冒号（如「陈校长：」「各位同学：」），对校长可加提称语「道鉴」（可省）。另一种「后称式」：开头「敬启者：」，结尾「此致」＋另起顶格上款，且不写祝颂语——两种只能二选一，绝不混用。',
+        closing: '前称式要祝颂语，分两行：空两格「敬祝」，下一行顶格「教安」（对同学可「祝／学业进步」）。署名独立一行右对齐：身份＋姓名＋启告语（对上「谨启／敬上」，平辈「启」）。',
+        date: '必写！署名下另起一行顶格（靠左）写完整年月日，如「二〇二七年三月五日」；题目资料给的日期照抄。',
+        ban: '绝对禁区：「敬启者」配祝颂语、上款又写「此致」（前后称式混用）；漏日期／只写月日；混入「谢谢各位／大家早安」。',
+        skeleton: [
+          { a: 'left', t: '陈校长：' },
+          { a: 'indent', t: '……（正文）' },
+          { a: 'indent', t: '敬祝' },
+          { a: 'left', t: '教安' },
+          { a: 'right', t: '中五甲班学生余君宜谨启' },
+          { a: 'left', t: '二〇二七年三月五日' }
+        ]
       },
       {
         title: '📋 建议书（呈交校长、委员会或部门）',
-        heading: '必须居中写简明标题（如《关于优化校园环保设施建议书》）。',
-        salutation: '如有明确呈交对象可顶格写「致：某某委员会」或于正文首段交代呈交对象与背景。',
-        closing: '文末无需祝颂语，右下写呈交人身分/姓名＋「谨呈」，末行写完整日期。',
-        ban: '绝对禁区：漏写居中标题、像演讲一样喊「谢谢各位」、只提抱怨不给具体可行措施与权宜之计。'
+        heading: '必须写标题，居中，点明建议事项（如「关于在校园推行减塑措施的建议书」）。',
+        salutation: '标题前顶格写上款（如「黄校长：」），不要写「致：」；首段交代背景与目的。',
+        closing: '正文分点写建议＋预期效果；结尾署名独立一行右对齐：身份＋姓名＋「谨呈」（也可「谨启」）。一般不写祝颂语。',
+        date: '必写！署名下另起一行顶格（靠左）写完整年月日。',
+        ban: '绝对禁区：漏标题或上款；喊「谢谢各位」；只抱怨不给具体可行措施。',
+        skeleton: [
+          { a: 'left', t: '黄校长：' },
+          { a: 'center', t: '关于在校园推行减塑措施的建议书' },
+          { a: 'indent', t: '……（背景＋分点建议）' },
+          { a: 'right', t: '香城中学学生会环保干事林子轩谨呈' },
+          { a: 'left', t: '二〇二六年十月十八日' }
+        ]
       }
     ];
     stage.innerHTML =
       '<div class="card">' +
         '<div class="section-head" style="margin-bottom:10px;"><div>' +
           '<h3 class="section-title" style="font-size:15px;">🚨 HKDSE 四大常考体裁格式红线（考前 30 秒扫一遍，绝不串台）</h3>' +
-          '<p class="section-desc">纯大白话总结标题、称谓、落款、日期与绝对禁区，零格式冤枉扣分。</p>' +
+          '<p class="section-desc">按教育局《书信》《建议书》参考资料＋考评局真题整理：标题／称谓／结尾／日期 + 卷面样子，考前 30 秒扫一遍。</p>' +
         '</div></div>' +
         '<div class="redline-grid">' +
           redlines.map(function (r) {
+            const skHtml = (Array.isArray(r.skeleton) && r.skeleton.length)
+              ? '<div class="redline-skeleton-wrap">' +
+                  '<span class="redline-label">卷面样子：</span>' +
+                  '<div class="redline-skeleton-box">' +
+                    r.skeleton.map(function (ln) {
+                      const alignCls = ln.a === 'center' ? 'sk-center' : (ln.a === 'right' ? 'sk-right' : (ln.a === 'indent' ? 'sk-indent' : 'sk-left'));
+                      return '<div class="redline-sk-line ' + alignCls + '">' + escapeHtml(ln.t) + '</div>';
+                    }).join('') +
+                  '</div>' +
+                '</div>'
+              : '';
             return '<article class="redline-card">' +
               '<strong style="font-size:14.5px;color:var(--ink);">' + escapeHtml(r.title) + '</strong>' +
               '<div class="redline-row"><span class="redline-label">标题：</span><span>' + escapeHtml(r.heading) + '</span></div>' +
               '<div class="redline-row"><span class="redline-label">称谓：</span><span>' + escapeHtml(r.salutation) + '</span></div>' +
-              '<div class="redline-row"><span class="redline-label">落款：</span><span>' + escapeHtml(r.closing) + '</span></div>' +
+              '<div class="redline-row"><span class="redline-label">结尾：</span><span>' + escapeHtml(r.closing) + '</span></div>' +
+              '<div class="redline-row"><span class="redline-label">日期：</span><span>' + escapeHtml(r.date || '') + '</span></div>' +
+              skHtml +
               '<div class="redline-ban">' + escapeHtml(r.ban) + '</div>' +
             '</article>';
           }).join('') +
@@ -9196,7 +9264,7 @@
       { re: /刷卡/, msg: '港式用词：发现「刷卡」，校园／香港语境宜作「拍卡」或「电子支付付款」。' },
       { re: /素质/, msg: '港式用词：发现「素质」，宜改作港式书面语「质素」。' },
       { re: /找还/, msg: '港式用词：发现「找还」，宜改作「找续」。' },
-      { re: /敬启者/, msg: '称谓提醒：发现「敬启者」，已知收信人姓名/职衔时切勿混用。' }
+      { re: /敬启者/, msg: '称谓提醒：发现「敬启者」——这是后称式，结尾须「此致＋上款」且不写祝颂语；写给校长／同学用「陈校长：」前称式更稳。' }
     ];
     wordRules.forEach(function (r) {
       if (r.re.test(text)) { toneScore -= 1; items.push({ cls: 'scan-item-err', msg: r.msg }); }

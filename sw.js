@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dse-pw-v4-1';
+const CACHE_NAME = 'dse-pw-v4-2';
 const PRECACHE_URLS = [
   './',
   './index.html',
