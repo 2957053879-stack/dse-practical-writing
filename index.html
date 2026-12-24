@@ -6,6 +6,12 @@
   <title>DSE 中文实用写作精拆笔记 · 离线特训站</title>
   <meta name="description" content="专攻 HKDSE 中文实用写作的单文件离线复习网站：四维彩色精拆、资料双向联动、低高分改写、对象语气转换、遮罩挖空背诵、练笔控字自查与自定义导入管理。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1f1d'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E%E5%AE%9E%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#F5F0E6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="DSE实用文" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     :root {
       --bg: #F5F0E6;
@@ -2411,11 +2417,11 @@
   <!-- 顶部栏 -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand">
+      <div class="brand" style="min-width:0;overflow:hidden;">
         <div class="brand-mark" aria-hidden="true">实</div>
-        <div class="brand-text">
-          <h1 class="brand-title">DSE 实用文公式台 &amp; 背词本</h1>
-          <div class="brand-sub">一法通万法通公式 · 实用文高频背词 · 实战控字练笔</div>
+        <div class="brand-text" style="min-width:0;overflow:hidden;">
+          <h1 class="brand-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">DSE 实用文公式台 &amp; 背词本</h1>
+          <div class="brand-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">一法通万法通公式 · 实用文高频背词 · 实战控字练笔</div>
         </div>
       </div>
       <nav class="desktop-nav" aria-label="主导航">
@@ -2424,7 +2430,10 @@
         <button class="nav-btn" data-nav="drill" type="button">🎯 公式实战练</button>
         <button class="nav-btn" data-nav="practice" type="button">✍️ 练笔与示范</button>
       </nav>
-      <button id="btn-open-rules" class="btn btn-sm" type="button">规则</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button id="btn-open-sync" class="btn btn-sm" type="button">同步</button>
+        <button id="btn-open-rules" class="btn btn-sm" type="button">规则</button>
+      </div>
     </div>
   </header>
 
@@ -2809,6 +2818,40 @@
       <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <span style="font-size:12px;color:var(--ink-muted);">所有背词、刷题与草稿进度均自动保存在本地浏览器。</span>
         <button id="btn-reset-all-progress" class="btn btn-sm btn-danger" type="button">重置学习进度</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 手机 ↔ 电脑一键同步进度码弹窗 -->
+  <div id="sync-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="modal-card" style="max-width:560px;max-height:86vh;overflow-y:auto;background:#FCF8EE;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+        <h3 id="sync-modal-title" class="section-title" style="margin:0;">手机 ↔ 电脑 · 一键同步进度码</h3>
+        <button id="btn-close-sync" class="btn btn-sm" type="button">关闭</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--ink-secondary);line-height:1.6;">
+        免登录、零服务器：把已斩词条、刷题进度与练笔草稿打包成一串极简同步码，微信发给另一台设备粘贴即可无缝衔接。
+      </p>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <strong style="font-size:13.5px;color:var(--ink);">1. 导出本机进度</strong>
+          <button id="btn-export-sync-code" class="btn btn-sm btn-primary" type="button">一键生成并复制同步码</button>
+        </div>
+        <textarea id="sync-code-output" readonly rows="3" placeholder="点击上方按钮生成以 DSEPW1: 开头的同步码..." style="width:100%;font-family:monospace;font-size:12px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-subtle);color:var(--ink);resize:vertical;"></textarea>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <strong style="font-size:13.5px;color:var(--ink);">2. 导入另一台设备进度</strong>
+          <button id="btn-import-sync-code" class="btn btn-sm btn-primary" type="button">导入并恢复进度</button>
+        </div>
+        <textarea id="sync-code-input" rows="3" placeholder="在此粘贴 DSEPW1:... 同步码，点击「导入并恢复进度」" style="width:100%;font-family:monospace;font-size:12px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;color:var(--ink);resize:vertical;"></textarea>
+        <div id="sync-import-msg" style="margin-top:6px;font-size:12.5px;min-height:18px;"></div>
+      </div>
+
+      <div id="pwa-status-text" style="font-size:12px;color:var(--ink-secondary);background:#FEF3C7;border:1px solid rgba(245,158,11,0.4);border-radius:8px;padding:8px 10px;line-height:1.55;">
+        正在检测离线 App 状态...
       </div>
     </div>
   </div>
@@ -9876,6 +9919,8 @@
         closeConfirm();
         const rm = document.getElementById('rules-modal');
         if (rm) rm.classList.remove('open');
+        const sm = document.getElementById('sync-modal');
+        if (sm) sm.classList.remove('open');
       }
     });
 
@@ -10098,6 +10143,189 @@
     });
 
 
+    /* 手机 ↔ 电脑一键同步进度码弹窗 */
+    const syncModal = document.getElementById('sync-modal');
+    function openSyncModal() {
+      if (!syncModal) return;
+      const msgEl = document.getElementById('sync-import-msg');
+      if (msgEl) msgEl.textContent = '';
+      syncModal.classList.add('open');
+      updatePwaStatusText();
+    }
+    function closeSyncModal() {
+      if (syncModal) syncModal.classList.remove('open');
+    }
+    document.getElementById('btn-open-sync').addEventListener('click', openSyncModal);
+    document.getElementById('btn-close-sync').addEventListener('click', closeSyncModal);
+    syncModal.addEventListener('click', function (e) {
+      if (e.target === syncModal) closeSyncModal();
+    });
+
+    document.getElementById('btn-export-sync-code').addEventListener('click', function () {
+      try {
+        const code = encodeSyncCode();
+        const outEl = document.getElementById('sync-code-output');
+        if (outEl) {
+          outEl.value = code;
+          outEl.focus();
+          outEl.select();
+        }
+        copyTextSafe(code, '已生成并复制同步码（约 ' + code.length + ' 字符），发到另一台设备粘贴即可');
+      } catch (err) {
+        showToast('生成同步码失败：' + (err && err.message ? err.message : '未知错误'));
+      }
+    });
+
+    document.getElementById('btn-import-sync-code').addEventListener('click', function () {
+      const inEl = document.getElementById('sync-code-input');
+      const msgEl = document.getElementById('sync-import-msg');
+      const raw = inEl ? inEl.value.trim() : '';
+      if (!raw) {
+        if (msgEl) { msgEl.style.color = 'var(--red-pen)'; msgEl.textContent = '请先粘贴以 DSEPW1: 开头的同步码。'; }
+        showToast('请先粘贴同步码');
+        return;
+      }
+      try {
+        const payload = decodeSyncCode(raw);
+        const fallback = defaultPersistentState();
+        if (payload.vocabStatus && typeof payload.vocabStatus === 'object') appData.vocabStatus = payload.vocabStatus;
+        if (typeof payload.vocabTodayCount === 'number') {
+          appData.vocabTodayCount = payload.vocabTodayCount;
+          appData.vocabTodayDate = todayDateKey();
+        }
+        if (payload.drillProgress && typeof payload.drillProgress === 'object') {
+          appData.drillProgress = Object.assign({}, fallback.drillProgress, payload.drillProgress);
+        }
+        if (payload.quizProgress && typeof payload.quizProgress === 'object') {
+          appData.quizProgress = Object.assign({}, fallback.quizProgress, payload.quizProgress);
+        }
+        if (payload.formulaProgress && typeof payload.formulaProgress === 'object') {
+          appData.formulaProgress = {
+            answers: payload.formulaProgress.answers && typeof payload.formulaProgress.answers === 'object' ? payload.formulaProgress.answers : {},
+            curIdx: Object.assign({}, fallback.formulaProgress.curIdx, payload.formulaProgress.curIdx || {})
+          };
+        }
+        if (payload.drafts && typeof payload.drafts === 'object') appData.drafts = payload.drafts;
+        if (payload.checklists && typeof payload.checklists === 'object') appData.checklists = payload.checklists;
+        if (payload.sourceCoverage && typeof payload.sourceCoverage === 'object') appData.sourceCoverage = payload.sourceCoverage;
+        if (payload.wcConfig && typeof payload.wcConfig === 'object') appData.wcConfig = migrateWcConfig(payload.wcConfig, fallback.wcConfig);
+        if (typeof payload.lastPracticeTopicId === 'string') {
+          appData.lastPracticeTopicId = payload.lastPracticeTopicId;
+          ui.practiceTopicId = payload.lastPracticeTopicId;
+        }
+        if (payload.writeMode === 'split' || payload.writeMode === 'full') {
+          appData.writeMode = payload.writeMode;
+          ui.writeMode = payload.writeMode;
+        }
+        saveState();
+        ui.vocabQueue = [];
+        ui.vocabQueueKey = '';
+        ui.vocabIncludeMastered = false;
+        ui.vocabFlipped = false;
+        ui.vocabQuizCur = null;
+        ui.vocabQuizAnswer = null;
+        ui.formulaDraftSlots = {};
+        renderAll();
+
+        const masteredCnt = Object.keys(appData.vocabStatus || {}).filter(function (k) { return appData.vocabStatus[k] === 'mastered'; }).length;
+        const draftCnt = Object.keys(appData.drafts || {}).filter(function (k) { return String(appData.drafts[k] || '').trim().length > 0; }).length;
+        const summary = '同步成功！已恢复已斩 ' + masteredCnt + ' 词、练笔草稿 ' + draftCnt + ' 篇。';
+        if (msgEl) { msgEl.style.color = '#047857'; msgEl.textContent = '✓ ' + summary; }
+        if (inEl) inEl.value = '';
+        showToast(summary);
+      } catch (err) {
+        const errMsg = '同步码无效或已损坏，请确认完整复制了以 DSEPW1: 开头的同步码。';
+        if (msgEl) { msgEl.style.color = 'var(--red-pen)'; msgEl.textContent = '✗ ' + errMsg; }
+        showToast(errMsg);
+      }
+    });
+  }
+
+  function utf8ToBase64(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob(b64);
+    if (typeof TextDecoder !== 'undefined') {
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    return decodeURIComponent(escape(bin));
+  }
+
+  function encodeSyncCode() {
+    const light = {
+      v: 1,
+      vocabStatus: appData.vocabStatus || {},
+      vocabTodayCount: Number(appData.vocabTodayCount) || 0,
+      drillProgress: appData.drillProgress || { answers: {}, wrongOnly: false, curIdx: 0 },
+      quizProgress: appData.quizProgress || { answers: {}, wrongOnly: false },
+      formulaProgress: appData.formulaProgress || { answers: {}, curIdx: { structure: 0, tone: 0, expansion: 0 } },
+      drafts: appData.drafts || {},
+      checklists: appData.checklists || {},
+      sourceCoverage: appData.sourceCoverage || {},
+      wcConfig: appData.wcConfig || defaultPersistentState().wcConfig,
+      lastPracticeTopicId: appData.lastPracticeTopicId || '',
+      writeMode: appData.writeMode === 'split' ? 'split' : 'full'
+    };
+    return 'DSEPW1:' + utf8ToBase64(JSON.stringify(light));
+  }
+
+  function decodeSyncCode(raw) {
+    const cleaned = String(raw || '').replace(/\s+/g, '');
+    if (cleaned.indexOf('DSEPW1:') !== 0) {
+      throw new Error('缺少 DSEPW1: 前缀');
+    }
+    const b64 = cleaned.slice(7);
+    if (!b64) throw new Error('同步码内容为空');
+    const jsonStr = base64ToUtf8(b64);
+    const parsed = JSON.parse(jsonStr);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('同步码数据结构异常');
+    }
+    return parsed;
+  }
+
+  function updatePwaStatusText() {
+    const el = document.getElementById('pwa-status-text');
+    if (!el) return;
+    const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!isSecure) {
+      el.textContent = '💡 当前为本地文件预览模式：在线打开 GitHub Pages 网址后，点击浏览器「添加到主屏幕」即可离线秒开。';
+      return;
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistration('./sw.js').then(function (reg) {
+        if (reg && (reg.active || reg.installing || reg.waiting)) {
+          el.textContent = '✅ 离线 App 已就绪：添加到手机主屏幕后，地铁或考场外断网也能全屏秒开！';
+        } else {
+          el.textContent = '⏳ 离线 App 正在初始化缓存，稍候刷新即可支持断网秒开。';
+        }
+      }).catch(function () {
+        el.textContent = '💡 当前浏览器暂不支持离线缓存，但进度码同步可正常使用。';
+      });
+    } else {
+      el.textContent = '💡 当前浏览器暂不支持离线缓存，但进度码同步可正常使用。';
+    }
+  }
+
+  function registerServiceWorker() {
+    if (
+      'serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ) {
+      navigator.serviceWorker.register('./sw.js').then(function () {
+        updatePwaStatusText();
+      }).catch(function () {});
+    }
   }
 
   /* =========================================================================
@@ -10106,6 +10334,7 @@
   function init() {
     renderAll();
     bindAllEvents();
+    registerServiceWorker();
   }
 
   if (document.readyState === 'loading') {

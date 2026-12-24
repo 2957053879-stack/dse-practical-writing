@@ -1,0 +1,25 @@
+{
+  "name": "DSE 实用文公式台 & 背词本",
+  "short_name": "DSE实用文",
+  "description": "HKDSE 中文实用写作万能公式台、48 词高频实用文背词本与控字黑脸评分练笔站",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F0E6",
+  "theme_color": "#F5F0E6",
+  "lang": "zh-Hans",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
