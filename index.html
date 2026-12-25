@@ -820,6 +820,8 @@
       margin-right: 6px;
       vertical-align: 1px;
       text-indent: 0;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     /* 干净克制的句级高亮（彻底去掉难看的折行矩形框！） */
@@ -12853,7 +12855,10 @@
     const tier = getWordTier(stats.total);
     const audiencePrefix = essay.genre === '评论/投稿' ? '读者：' : '致：';
     metaEl.innerHTML =
-      '<div><strong style="color:var(--ink);">' + escapeHtml(essay.title) + '</strong></div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;">' +
+        '<strong style="color:var(--ink);flex:1;min-width:0;">' + escapeHtml(essay.title) + '</strong>' +
+        '<button id="btn-copy-demo-clean" class="btn btn-sm" type="button" style="white-space:nowrap;flex-shrink:0;">📋 复制纯范文</button>' +
+      '</div>' +
       '<div class="pill-row">' +
         '<span class="meta-tag">' + escapeHtml(essay.genre) + '</span>' +
         '<span class="meta-tag">' + audiencePrefix + escapeHtml(essay.audience) + '</span>' +
@@ -12861,7 +12866,7 @@
         '<span class="meta-tag wc-tier-tag ' + tier.badgeCls + '">' + escapeHtml(tier.label) + '</span>' +
       '</div>';
 
-    bodyEl.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;">👆 点击任意彩色划线句，弹出红笔得分拆解与资料转写对照</div>' + (essay.paragraphs || []).map(function (para, pIdx) {
+    bodyEl.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;user-select:none;-webkit-user-select:none;">👆 点击任意彩色划线句，弹出红笔得分拆解与资料转写对照</div>' + (essay.paragraphs || []).map(function (para, pIdx) {
       const pAnns = annList.filter(function (a) { return Number(a.paraIndex) === pIdx; });
       const renderedText = renderAnnotatedParagraph(para.text || '', pAnns);
       const cls = ['essay-para'];
@@ -12876,7 +12881,7 @@
       if (para.preserveLines || (para.text && para.text.indexOf('\n') !== -1)) cls.push('preserve-lines');
       const isSalPara = para.align === 'left' && !para.indent;
       const roleHtml = (para.role && !para.hideRoleTag && para.align !== 'center' && para.align !== 'right' && !para.letterClosing)
-        ? '<span class="para-role-tag' + (isSalPara ? ' para-role-top' : '') + '">' + escapeHtml(para.role) + '</span>'
+        ? '<span class="para-role-tag' + (isSalPara ? ' para-role-top' : '') + '" aria-hidden="true">' + escapeHtml(para.role) + '</span>'
         : '';
       return '<p class="' + cls.join(' ') + '">' + roleHtml + renderedText + '</p>';
     }).join('');
@@ -13445,6 +13450,13 @@
           renderSourceCoverage(refEssay);
           showToast('已重置本题资料点勾选');
         });
+        return;
+      }
+      if (target.closest('#btn-copy-demo-clean')) {
+        const essay = (appData.essays || []).find(function (x) { return x.id === ui.demoEssayId; });
+        if (!essay) return;
+        const cleanText = (essay.paragraphs || []).map(function (p) { return p.text || ''; }).join('\n\n');
+        copyTextSafe(cleanText, '已复制纯净范文（含空行分段，无结构标签）');
         return;
       }
       const demoDimBtn = target.closest('[data-demo-dim]');
