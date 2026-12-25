@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dse-pw-v4-2';
+const CACHE_NAME = 'dse-pw-v5-0';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -10,7 +10,15 @@ const PRECACHE_URLS = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(PRECACHE_URLS);
+      return Promise.all(
+        PRECACHE_URLS.map(function (url) {
+          return fetch(new Request(url, { cache: 'reload' })).then(function (res) {
+            if (res && res.status === 200) {
+              return cache.put(url, res);
+            }
+          });
+        })
+      );
     }).then(function () {
       return self.skipWaiting();
     })
@@ -31,28 +39,68 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+function fetchWithTimeout(request, ms) {
+  return new Promise(function (resolve, reject) {
+    const timer = setTimeout(function () { reject(new Error('timeout')); }, ms);
+    fetch(request).then(function (res) {
+      clearTimeout(timer);
+      resolve(res);
+    }, function (err) {
+      clearTimeout(timer);
+      reject(err);
+    });
+  });
+}
+
+function fallbackNavCache() {
+  return caches.match('./index.html').then(function (r) {
+    return r || caches.match('./');
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
-  // Network-First: 联网优先拉取最新推送版本并刷新缓存，断网自动回退本地缓存秒开
+  const isNav = event.request.mode === 'navigate';
+
+  if (isNav) {
+    event.respondWith(
+      fetchWithTimeout(event.request, 3500).then(function (networkRes) {
+        if (networkRes && networkRes.status >= 200 && networkRes.status < 500) {
+          if (networkRes.status === 200 && networkRes.type === 'basic') {
+            const copy = networkRes.clone();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then(function (cache) {
+                return cache.put('./index.html', copy);
+              })
+            );
+          }
+          return networkRes;
+        }
+        return fallbackNavCache().then(function (cached) { return cached || networkRes; });
+      }).catch(function () {
+        return fallbackNavCache().then(function (cached) { return cached || Response.error(); });
+      })
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(event.request).then(function (networkRes) {
       if (networkRes && networkRes.status === 200 && networkRes.type === 'basic') {
         const copy = networkRes.clone();
-        caches.open(CACHE_NAME).then(function (cache) {
-          cache.put(event.request, copy);
-        });
+        event.waitUntil(
+          caches.open(CACHE_NAME).then(function (cache) {
+            return cache.put(event.request, copy);
+          })
+        );
       }
       return networkRes;
     }).catch(function () {
       return caches.match(event.request).then(function (cached) {
-        if (cached) return cached;
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html') || caches.match('./');
-        }
-        return Response.error();
+        return cached || Response.error();
       });
     })
   );
