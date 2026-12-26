@@ -2692,6 +2692,22 @@
       .peek-insert-btn, .peek-copy-mini { min-height: 44px !important; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
       .formula-slot-btn { min-height: 44px !important; display: inline-flex; align-items: center; padding: 4px 10px; }
     }
+    /* ==================== 表达十字衔接词 & 三大实用文语气速查 ==================== */
+    .conn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .conn-row { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .conn-cat { font-size: 12.5px; font-weight: 800; color: var(--red-pen); letter-spacing: 0.02em; }
+    .conn-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .conn-chip { appearance: none; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); font-size: 12.5px; line-height: 1.3; padding: 4px 8px; border-radius: 6px; cursor: pointer; touch-action: manipulation; }
+    @media (hover: hover) { .conn-chip:hover { border-color: var(--red-pen); color: var(--red-pen); background: var(--red-pen-soft); } }
+    .identity-rule-bar { background: var(--red-pen-soft); border: 1px solid rgba(185, 28, 28, 0.25); border-left: 3px solid var(--red-pen); border-radius: 9px; padding: 9px 11px; font-size: 13px; line-height: 1.65; color: var(--ink); margin-bottom: 10px; }
+    .genre-tone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .genre-tone-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 9px; padding: 10px 11px; font-size: 12.5px; line-height: 1.65; min-width: 0; }
+    .genre-tone-card strong.gt-title { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 4px; }
+    .gt-sub { margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--border-strong); }
+    @media (max-width: 767px) {
+      .conn-grid, .genre-tone-grid { grid-template-columns: 1fr; }
+      .conn-chip { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+    }
 </style>
 </head>
 <body>
@@ -3123,6 +3139,7 @@
             <div class="exam-rule-item"><strong>2. 6W 六问 ＋ 第 4 个人物：</strong>Who 身份 / Whom 对象 / What 体裁立场 / When 时机日期 / Where 平台场合 / Why 目的资料点。先找资料二「第 4 人」锁死文体与日期！</div>
             <div class="exam-rule-item"><strong>3. 四体裁格式 4 行速对：</strong><br>• <strong>评论</strong>：居中标题 → 右对齐署名 → 空两格正文（无上款/祝颂/日期）<br>• <strong>演讲辞</strong>：尊到卑呼告 → 问候自介 → 正文 → 谢谢各位！（无落款/日期）<br>• <strong>书信</strong>：顶格上款 → 正文 → 两行祝颂（空两格敬祝＋顶格教安）→ 右对齐谨启/启 → 顶格年月日<br>• <strong>建议书</strong>：顶格上款 → 居中无《》标题 → 分点建议 → 右对齐谨呈 → 顶格年月日</div>
             <div class="exam-rule-item"><strong>4. 10 秒拓展口诀 ＋ 7 个错字雷：</strong>想画面 → 推两步（短期→长期）→ 贴人话五育 / 权宜之计。避雷：<code>贸然</code>(非冒然)、<code>质素</code>(非素质)、<code>拍卡</code>(非刷卡)、<code>找续</code>(非找还)、<code>刻不容缓</code>(非克)、<code>纾缓</code>、<code>小卖部</code>。</div>
+            <div class="exam-rule-item"><strong>5. 语气速对（身份＝辈分＋角色）：</strong>上（校长／权威）礼貌恭敬，用「<strong>愚见</strong>」；平（同学／高中生）靠共同经验，用「<strong>浅见</strong>」；下（师弟／小学生）分享心得，用「<strong>意见</strong>」。演讲辞＝亲切互动｜文稿＝客观条分缕析｜自荐信＝信心诚意｜投诉信＝事实坚定。</div>
           </div>
           <div id="cheatsheet-hard-words" style="margin-top:10px;background:#FEF2F2;border:1px solid rgba(185,28,28,0.28);border-radius:8px;padding:9px 11px;font-size:12.5px;line-height:1.6;"></div>
         </div>
@@ -10961,7 +10978,40 @@
           '<h3 class="section-title" style="font-size:15px;margin:0;">③ 拓展 4 大高分公式卡（E1–E4 · 含原题示范）</h3>' +
           demosToggleBar(expCards) +
         '</div>' +
-        '<div class="formula-card-grid">' + expCards.map(function (c) { return buildFormulaCardHtml(c, 'expansion'); }).join('') + '</div>';
+        '<div class="formula-card-grid">' + expCards.map(function (c) { return buildFormulaCardHtml(c, 'expansion'); }).join('') + '</div>' +
+        (function () {
+          const tenCats = [
+            ['并列', ['和', '跟', '与', '又', '以及', '同', '及', '并', '并且', '既……也……', '一边……一边……', '一面……一面……', '一来……二来……', '一方面……另一方面……', '一则……二则……', '除了……还有……', '除此以外……另外']],
+            ['选择', ['或者', '还是', '或', '非……即……', '不是……就是……', '宁可……也不……', '与其……不如……']],
+            ['连贯', ['就', '便', '于是', '乃', '则', '而']],
+            ['递进', ['何况', '况且', '尤其', '更', '不但……而且……', '不仅……甚至……', '不光……还……', '不单……也……']],
+            ['假设', ['如果', '假如', '假使', '如若', '倘若', '若是', '要是', '只要', '就算']],
+            ['条件', ['虽然', '即使', '无论', '尽管', '不管', '不论', '纵然', '纵使', '任凭', '除非……否则', '唯有……否则', '只有……否则']],
+            ['转折', ['但是', '然而', '可是', '却', '不过', '不料', '岂知']],
+            ['因果', ['因为', '由于', '所以', '因此', '既然……就……', '是故', '以致', '以便', '以至于']],
+            ['目的', ['以便', '以', '为了', '借此', '省得', '免得', '以免']],
+            ['比较', ['像', '好比', '如同', '似乎', '仿佛', '犹如', '不如', '不及', '与其……不如']]
+          ];
+          return '<details id="ten-connectors-details" class="card" style="margin-top:14px;">' +
+            '<summary style="cursor:pointer;font-size:14.5px;font-weight:800;color:var(--ink);list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<span>④ 表达十字 · 10 类逻辑衔接标示语（点击即可复制）</span>' +
+              '<span style="font-size:12px;color:var(--blue-pen);font-weight:700;white-space:nowrap;">展开 / 收起 ▾</span>' +
+            '</summary>' +
+            '<div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">按「表达十字」整理 10 大逻辑关系，写本论卡壳时点任意衔接词一键复制。</div>' +
+            '<div class="conn-grid">' +
+              tenCats.map(function (pair) {
+                return '<div class="conn-row">' +
+                  '<div class="conn-cat">' + escapeHtml(pair[0]) + '</div>' +
+                  '<div class="conn-chips">' +
+                    pair[1].map(function (w) {
+                      return '<button class="conn-chip" type="button" data-copy-formula-word="' + escapeHtml(w) + '">' + escapeHtml(w) + '</button>';
+                    }).join('') +
+                  '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</details>';
+        })();
       return;
     }
 
@@ -11028,6 +11078,29 @@
       }).join('');
 
       stage.innerHTML =
+        '<div class="card" style="margin-bottom:14px;">' +
+          '<div class="section-head" style="margin-bottom:8px;"><div>' +
+            '<h3 class="section-title" style="font-size:15px;">三大实用文语气速查 ＋ 身份定位公式</h3>' +
+            '<p class="section-desc">考场落笔先判「身份＝辈分＋角色」，再对号入座选语气与自谦词。</p>' +
+          '</div></div>' +
+          '<div class="identity-rule-bar">' +
+            '<strong>身份 ＝ 辈分 ＋ 角色：</strong>' +
+            '<strong>上</strong>（校长／权威）礼貌、恭敬、赐正 → 自称「<strong>愚见</strong>」；' +
+            '<strong>平</strong>（高中生／同学）靠共同经验、目标、兴趣 → 自称「<strong>浅见</strong>」；' +
+            '<strong>下</strong>（师弟／小学生）分享成功经验（心得）→ 自称「<strong>意见</strong>」。' +
+          '</div>' +
+          '<div class="genre-tone-grid">' +
+            '<div class="genre-tone-card"><strong class="gt-title">🎤 演讲辞</strong>亲切诚恳 · 推己及人 · 互动交流 · 引人入胜</div>' +
+            '<div class="genre-tone-card"><strong class="gt-title">✉️ 书信（5 亚类）</strong>' +
+              '<div><strong>平行书信</strong>：谦虚有礼；情理兼备</div>' +
+              '<div class="gt-sub"><strong>上行书信</strong>：敬重长辈；尊卑之分</div>' +
+              '<div class="gt-sub"><strong>下行书信</strong>：亲切之情；关爱体谅</div>' +
+              '<div class="gt-sub"><strong>自荐信</strong>：充满信心；充满诚意</div>' +
+              '<div class="gt-sub"><strong>投诉信</strong>：道出事实；语气坚定</div>' +
+            '</div>' +
+            '<div class="genre-tone-card"><strong class="gt-title">📰 文稿（评论／投稿）</strong>客观语调 · 不卑不亢 · 资料准确 · 条分缕析</div>' +
+          '</div>' +
+        '</div>' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 2px 8px;">' +
           '<h3 class="section-title" style="font-size:15px;margin:0;">语气 4 大高分公式卡（T1–T4 · 含原题示范）</h3>' +
           demosToggleBar(toneCards) +
